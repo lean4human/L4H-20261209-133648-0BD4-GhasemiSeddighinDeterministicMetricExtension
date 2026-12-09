@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133648-0BD4-GhasemiSeddighinDeterministicMetricExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every number \\(m>3\\) of alternatives and every number \\(n\\ge 1\\) of voters, does there exist a deterministic online voting rule whose metric distortion is at most \\(\\sqrt{13}\\)? The rule may depend on \\(m\\) and \\(n\\). It must guarantee, for every compatible election and every arrival order, that\n\\[\n\\mathrm{SC}(w)\\le \\sqrt{13}\\min_{a\\in A}\\mathrm{SC}(a),\n\\]\nwhere \\(A\\) is the full set of alternatives, \\(w\\) is the final winner and \\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) is the social cost of \\(a\\).",
+          "title": "Can deterministic online voting retain its √13 metric distortion guarantee beyond three alternatives?",
+          "value": "This asks whether the optimal uniform three-alternative guarantee survives the restriction to a single incumbent as further alternatives arrive."
+        },
+        "zh": {
+          "statement": "对每个候选项数 \\(m>3\\) 和每个选民人数 \\(n\\ge 1\\)，是否存在一个度量失真至多为 \\(\\sqrt{13}\\) 的确定性在线投票规则？规则可以依赖 \\(m\\) 和 \\(n\\)，且对每个相容的选举实例及每种到达顺序都须保证\n\\[\n\\mathrm{SC}(w)\\le \\sqrt{13}\\min_{a\\in A}\\mathrm{SC}(a).\n\\]\n其中 \\(A\\) 是全体候选项的集合，\\(w\\) 是最终胜出者，\\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) 是候选项 \\(a\\) 的社会成本。",
+          "title": "候选项多于三个时，确定性在线投票能否保持 √13 的度量失真保证？",
+          "value": "本题检验在始终只能保留一个胜出者的在线模型中，三个候选项时的最优统一保证能否在更多候选项到来后继续成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "MohammadHossein Ghasemi",
+          "Masoud Seddighin",
+          "Saeed Seddighin"
+        ],
+        "locator": "arXiv:2611.25709v1, §6, second question, printed p. 24, “whether this guarantee can be extended to elections with more than three alternatives”.",
+        "path": "README.md",
+        "prior_credit": "Ghasemi, Seddighin and Seddighin establish the sharp uniform guarantee for three alternatives in Lemmas 9 and 11, and pose its extension in §6. The TrureTuring contributors refute the uniform extension in OnlineVotingFourAlternatives.result by ruling out the same guarantee with four alternatives and twelve voters.",
+        "revision": "3ea9ce98552031a24174c80f5e565e7537d70a7e",
+        "sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09"
+      },
+      "state": "preparing",
+      "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
+    }
+  }
 }
