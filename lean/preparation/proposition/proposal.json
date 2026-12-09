@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every number \\(m>3\\) of alternatives and every number \\(n\\ge 1\\) of voters, does there exist a deterministic online voting rule whose metric distortion is at most \\(\\sqrt{13}\\)? The rule may depend on \\(m\\) and \\(n\\).",
+      "id": "uniform-guarantee",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (hm : 3 < m), 0 < n →\n    ∃ rule : OnlineMetricExtension.Rule n m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The voters and alternatives are located in a common metric space. Each voter has a fixed strict ranking that puts any strictly closer alternative ahead of a farther one and breaks ties consistently across prefixes.",
+      "id": "metric-ballots",
+      "lean_fragment": "structure OnlineMetricExtension.Election (n m : ℕ) where\n  Space : Type\n  metric : MetricSpace Space\n  location : Fin n ⊕ Fin m → Space\n  arrival : OnlineMetricExtension.Arrival m\n  profile : OnlineMetricExtension.Profile n m\n  compatible : ∀ v a b,\n    @dist Space metric.toDist (location (.inr a)) (location (.inl v)) <\n      @dist Space metric.toDist (location (.inr b)) (location (.inl v)) →\n    (profile v).val a < (profile v).val b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All voters are present from the start. Alternatives arrive one at a time in adversarial order. At each arrival the rule sees each voter’s ranking restricted to all alternatives seen so far, including discarded alternatives, and can remember its earlier actions.",
+      "id": "prefix-observations",
+      "lean_fragment": "abbrev OnlineMetricExtension.Arrival (m : ℕ) := Fin m ≃ Fin m\n\n/-- The ordered arrival prefix and each voter's pairwise comparisons on that prefix. -/\nstructure OnlineMetricExtension.Observation (n m : ℕ) where\n  arrived : List (Fin m)\n  prefers : Fin n → Fin m → Fin m → Bool\n\ndef OnlineMetricExtension.observe {n m : ℕ} (arrival : OnlineMetricExtension.Arrival m)\n    (profile : OnlineMetricExtension.Profile n m) (round : ℕ) :\n    OnlineMetricExtension.Observation n m where\n  arrived := (List.ofFn arrival).take round\n  prefers v a b := decide\n    ((arrival.symm a).val < round ∧ (arrival.symm b).val < round ∧\n      (profile v).val a < (profile v).val b)\n\n/-- True replaces the incumbent. The rule receives the observations and its earlier decisions. -/\nabbrev OnlineMetricExtension.Rule (n m : ℕ) :=\n  List (OnlineMetricExtension.Observation n m) → List Bool → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first arrival is the initial winner. At each later arrival the rule keeps its incumbent or permanently replaces it with the newcomer.",
+      "id": "irreversible-decisions",
+      "lean_fragment": "def OnlineMetricExtension.run {n m : ℕ} (rule : OnlineMetricExtension.Rule n m)\n    (arrival : OnlineMetricExtension.Arrival m)\n    (observation : ℕ → OnlineMetricExtension.Observation n m) :\n    (later : ℕ) (inRange : later < m) : Fin m × List Bool :=\n  Nat.rec (motive := fun i => i < m → Fin m × List Bool)\n    (fun h => (arrival ⟨0, h⟩, []))\n    (fun i previous h =>\n      let state := previous (Nat.lt_trans (Nat.lt_succ_self i) h)\n      let switch := rule ((List.range (i + 2)).map fun j => observation (j + 1)) state.2\n      let winner := if switch then arrival ⟨i + 1, h⟩ else state.1\n      (winner, state.2 ++ [switch]))\n    later inRange\n\ndef OnlineMetricExtension.finalWinner {n m : ℕ} (hm : 0 < m)\n    (rule : OnlineMetricExtension.Rule n m) (arrival : OnlineMetricExtension.Arrival m)\n    (profile : OnlineMetricExtension.Profile n m) : Fin m :=\n  (OnlineMetricExtension.run rule arrival (OnlineMetricExtension.observe arrival profile)\n    (m - 1) (Nat.sub_lt hm (by decide : 0 < (1 : ℕ)))).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where \\(A\\) is the full set of alternatives, \\(w\\) is the final winner and \\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) is the social cost of \\(a\\).",
+      "id": "social-cost",
+      "lean_fragment": "noncomputable def OnlineMetricExtension.socialCost {n m : ℕ}\n    (election : OnlineMetricExtension.Election n m) (a : Fin m) : ℝ :=\n  ∑ v : Fin n, @dist election.Space election.metric.toDist\n    (election.location (.inr a)) (election.location (.inl v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It must guarantee, for every compatible election and every arrival order, that\n\\[\n\\mathrm{SC}(w)\\le \\sqrt{13}\\min_{a\\in A}\\mathrm{SC}(a),\n\\]\nwhere \\(A\\) is the full set of alternatives, \\(w\\) is the final winner and \\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) is the social cost of \\(a\\).",
+      "id": "distortion-inequality",
+      "lean_fragment": "∀ (election : OnlineMetricExtension.Election n m) (a : Fin m),\n        OnlineMetricExtension.socialCost election\n          (OnlineMetricExtension.finalWinner (Nat.lt_trans (by decide : 0 < (3 : ℕ)) hm)\n            rule election.arrival election.profile) ≤\n          Real.sqrt 13 * OnlineMetricExtension.socialCost election a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ea9ce98552031a24174c80f5e565e7537d70a7e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for a deterministic keep-or-switch rule for each admitted pair of sizes, with final social cost at most square root of thirteen times the minimum over all alternatives in every compatible election.",
+      "credit": "MohammadHossein Ghasemi, Masoud Seddighin and Saeed Seddighin pose the question in Distortion in Online Voting, arXiv:2611.25709v1, §6, p. 24. The fixed four-alternative refutation is due to the TrureTuring contributors.",
+      "motivation": "Lemmas 9 and 11 identify the best deterministic online metric distortion bound uniform over electorate sizes for three alternatives. Section 6 asks whether the same bound survives additional arrivals.",
+      "statement": "For every number \\(m>3\\) of alternatives and every number \\(n\\ge 1\\) of voters, does there exist a deterministic online voting rule whose metric distortion is at most \\(\\sqrt{13}\\)? The rule may depend on \\(m\\) and \\(n\\). It must guarantee, for every compatible election and every arrival order, that\n\\[\n\\mathrm{SC}(w)\\le \\sqrt{13}\\min_{a\\in A}\\mathrm{SC}(a),\n\\]\nwhere \\(A\\) is the full set of alternatives, \\(w\\) is the final winner and \\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) is the social cost of \\(a\\).",
+      "title": "Can deterministic online voting retain its √13 metric distortion guarantee beyond three alternatives?"
+    },
+    "zh": {
+      "contribution": "冻结目标对每组允许的候选项数和选民人数要求一个确定性在线规则，并将任意相容选举的最终胜出者成本限制在全体候选项最低社会成本的 √13 倍以内。",
+      "credit": "MohammadHossein Ghasemi、Masoud Seddighin 和 Saeed Seddighin 在《Distortion in Online Voting》arXiv:2611.25709v1 第 24 页第 6 节提出原题。四个候选项的形式化否证归于 TrureTuring 贡献者。",
+      "motivation": "论文的引理 9 和 11 给出三个候选项时，对选民人数一致成立的最优确定性在线度量失真上界。第 6 节询问增加候选项后能否维持该上界。",
+      "statement": "对每个候选项数 \\(m>3\\) 和每个选民人数 \\(n\\ge 1\\)，是否存在一个度量失真至多为 \\(\\sqrt{13}\\) 的确定性在线投票规则？规则可以依赖 \\(m\\) 和 \\(n\\)，且对每个相容的选举实例及每种到达顺序都须保证\n\\[\n\\mathrm{SC}(w)\\le \\sqrt{13}\\min_{a\\in A}\\mathrm{SC}(a).\n\\]\n其中 \\(A\\) 是全体候选项的集合，\\(w\\) 是最终胜出者，\\(\\mathrm{SC}(a)=\\sum_{v\\in V}d(a,v)\\) 是候选项 \\(a\\) 的社会成本。",
+      "title": "候选项多于三个时，确定性在线投票能否保持 √13 的度量失真保证？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133648-0BD4-GhasemiSeddighinDeterministicMetricExtension",
+  "review_scope": {
+    "boundary_cases": "The first arrival initializes the winner, discarded alternatives stay unavailable, equal distances are ordered once in the full ranking, and zero optimum is handled by the cost inequality.",
+    "correspondence": {
+      "conclusion": "The positive target asserts that the final winner’s social cost is at most square root of thirteen times the lowest cost among all alternatives.",
+      "correspondence": "An injective finite rank encodes a strict ballot, and prefix comparisons determine its restriction. The bound against every alternative is equivalent to the bound against a finite minimizer.",
+      "definitions": "Sections 3 and 5 use a common metric, strict ballots, ordinal prefix observations, an incumbent and total metric social cost, all represented in the frozen target.",
+      "hypotheses": "The rule may depend on the two sizes and must work for all compatible metric embeddings, strict ballots and adversarial permutations at those sizes.",
+      "reviewer": "site-review-WeBG8t9hoOJHdRaVNlKRXmzWRuumAqvIP6gA_dSYW7I",
+      "scope": "The existence assertion is uniform over m greater than three and positive n. Its negation can be witnessed at one size pair. Further pointwise distortion questions require their own statements.",
+      "source_statement": "Section 6, second question, asks if the tight uniform deterministic metric guarantee for three alternatives can be extended to elections with more than three alternatives."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses local definitions. The separate Solution cites OnlineVotingFourAlternatives.result at the full pinned TrureTuring revision.",
+    "domains": "All natural sizes with m greater than three and n positive, all permutation arrivals, and all compatible common-metric realizations of the finite voter and alternative sets.",
+    "nonvacuity": "For any admitted size pair, the discrete metric on the distinct voter and alternative labels admits every strict ballot. The fixed upstream example also gives a positive optimum.",
+    "preparer": "site-publication-3ea9ce98552031a24174c80f5e565e7537d70a7e",
+    "reviewer": "site-review-WeBG8t9hoOJHdRaVNlKRXmzWRuumAqvIP6gA_dSYW7I",
+    "source_sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09",
+    "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "MohammadHossein Ghasemi",
+      "Masoud Seddighin",
+      "Saeed Seddighin"
+    ],
+    "locator": "arXiv:2611.25709v1, §6, second question, printed p. 24, “whether this guarantee can be extended to elections with more than three alternatives”.",
+    "path": "README.md",
+    "prior_credit": "Ghasemi, Seddighin and Seddighin establish the sharp uniform guarantee for three alternatives in Lemmas 9 and 11, and pose its extension in §6. The TrureTuring contributors refute the uniform extension in OnlineVotingFourAlternatives.result by ruling out the same guarantee with four alternatives and twelve voters.",
+    "revision": "3ea9ce98552031a24174c80f5e565e7537d70a7e",
+    "sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09"
+  },
+  "source_digest": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09",
+  "sources": {
+    "README.md": {
+      "sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev OnlineMetricExtension.Profile (n m : ℕ) :=\n  Fin n → {rank : Fin m → Fin m // Function.Injective rank}\n\nabbrev OnlineMetricExtension.Arrival (m : ℕ) := Fin m ≃ Fin m\n\n/-- The ordered arrival prefix and each voter's pairwise comparisons on that prefix. -/\nstructure OnlineMetricExtension.Observation (n m : ℕ) where\n  arrived : List (Fin m)\n  prefers : Fin n → Fin m → Fin m → Bool\n\ndef OnlineMetricExtension.observe {n m : ℕ} (arrival : OnlineMetricExtension.Arrival m)\n    (profile : OnlineMetricExtension.Profile n m) (round : ℕ) :\n    OnlineMetricExtension.Observation n m where\n  arrived := (List.ofFn arrival).take round\n  prefers v a b := decide\n    ((arrival.symm a).val < round ∧ (arrival.symm b).val < round ∧\n      (profile v).val a < (profile v).val b)\n\n/-- True replaces the incumbent. The rule receives the observations and its earlier decisions. -/\nabbrev OnlineMetricExtension.Rule (n m : ℕ) :=\n  List (OnlineMetricExtension.Observation n m) → List Bool → Bool\n\n/-- After the first arrival, process the indicated number of further arrivals. -/\ndef OnlineMetricExtension.run {n m : ℕ} (rule : OnlineMetricExtension.Rule n m)\n    (arrival : OnlineMetricExtension.Arrival m)\n    (observation : ℕ → OnlineMetricExtension.Observation n m) :\n    (later : ℕ) (inRange : later < m) : Fin m × List Bool :=\n  Nat.rec (motive := fun i => i < m → Fin m × List Bool)\n    (fun h => (arrival ⟨0, h⟩, []))\n    (fun i previous h =>\n      let state := previous (Nat.lt_trans (Nat.lt_succ_self i) h)\n      let switch := rule ((List.range (i + 2)).map fun j => observation (j + 1)) state.2\n      let winner := if switch then arrival ⟨i + 1, h⟩ else state.1\n      (winner, state.2 ++ [switch]))\n    later inRange\n\ndef OnlineMetricExtension.finalWinner {n m : ℕ} (hm : 0 < m)\n    (rule : OnlineMetricExtension.Rule n m) (arrival : OnlineMetricExtension.Arrival m)\n    (profile : OnlineMetricExtension.Profile n m) : Fin m :=\n  (OnlineMetricExtension.run rule arrival (OnlineMetricExtension.observe arrival profile)\n    (m - 1) (Nat.sub_lt hm (by decide : 0 < (1 : ℕ)))).1\n\n/-- Full strict rankings refine the distances and consistently order any ties. -/\nstructure OnlineMetricExtension.Election (n m : ℕ) where\n  Space : Type\n  metric : MetricSpace Space\n  location : Fin n ⊕ Fin m → Space\n  arrival : OnlineMetricExtension.Arrival m\n  profile : OnlineMetricExtension.Profile n m\n  compatible : ∀ v a b,\n    @dist Space metric.toDist (location (.inr a)) (location (.inl v)) <\n      @dist Space metric.toDist (location (.inr b)) (location (.inl v)) →\n    (profile v).val a < (profile v).val b\n\nnoncomputable def OnlineMetricExtension.socialCost {n m : ℕ}\n    (election : OnlineMetricExtension.Election n m) (a : Fin m) : ℝ :=\n  ∑ v : Fin n, @dist election.Space election.metric.toDist\n    (election.location (.inr a)) (election.location (.inl v))\n\n/-- The uniform square-root-of-thirteen guarantee asked for in §6, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (hm : 3 < m), 0 < n →\n    ∃ rule : OnlineMetricExtension.Rule n m,\n      ∀ (election : OnlineMetricExtension.Election n m) (a : Fin m),\n        OnlineMetricExtension.socialCost election\n          (OnlineMetricExtension.finalWinner (Nat.lt_trans (by decide : 0 < (3 : ℕ)) hm)\n            rule election.arrival election.profile) ≤\n          Real.sqrt 13 * OnlineMetricExtension.socialCost election a\n",
+    "state": "preparing",
+    "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
+  },
+  "target_id": "proposition"
+}

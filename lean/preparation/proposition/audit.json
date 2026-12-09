@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain begins at four alternatives and one voter, so the existing three-alternative theorem provides the baseline threshold.",
+      "clause": "uniform-guarantee",
+      "conclusion": "The target states the positive existence claim at the uniform threshold; its negation follows if one admissible pair has no such rule.",
+      "definitions": "The rule type is indexed by n and m, which lets a fixed rule for a size pair act on all labeled histories of that size.",
+      "dependencies": "The frozen definition uses Mathlib and local declarations. The later Solution specializes the outer quantifiers to m = 4 and n = 12.",
+      "hypotheses": "The guards 3 < m and 0 < n are exactly the stated restrictions on the numbers of alternatives and voters.",
+      "nonvacuity": "Every admitted size pair has a discrete metric on the disjoint set of voter and alternative labels and can use identity ranks because all cross distances equal one.",
+      "quantifiers": "For each m greater than three and each positive n, the target chooses one deterministic rule before quantifying the election.",
+      "scope_and_credit": "The three authors establish the three-alternative baseline in Lemmas 9 and 11 and ask the uniform extension question in §6, p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Voters or alternatives can share a location, as in the source’s metric examples. Distance zero and equal-cost comparisons are allowed.",
+      "clause": "metric-ballots",
+      "conclusion": "The compatibility implication leaves an arbitrary order on equidistant alternatives, fixed by the full ballot from which every prefix is read.",
+      "definitions": "A voter’s injective rank map into the same finite ordinal set encodes a strict linear order, with lower ranks indicating preferred alternatives.",
+      "dependencies": "The Target relies on Mathlib MetricSpace and a local Election record. The Solution transports each upstream field directly into that record.",
+      "hypotheses": "A common MetricSpace supplies the metric axioms from §3. The compatibility field demands that strictly closer alternatives occur earlier in the ballot.",
+      "nonvacuity": "The discrete metric witnesses and the pinned four-alternative elections each provide actual compatible ballots for the model.",
+      "quantifiers": "The Election variable ranges over all choices of locations, metric, arrival and profile, with compatibility tested for every voter and pair of alternatives.",
+      "scope_and_credit": "The common metric and the consistent tie convention come from the original authors’ §3, pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first observation lists only the first arrival. Later prefixes include all earlier arrivals regardless of which alternatives were kept.",
+      "clause": "prefix-observations",
+      "conclusion": "The ordered list and comparisons determine exactly the restricted strict ballots, with the previously arrived alternatives still represented after rejection.",
+      "definitions": "Arrival is an equivalence of alternative positions and labels. Its inverse determines prefix membership, and the rank map decides comparisons within that prefix.",
+      "dependencies": "observe exposes only arrival prefixes and ordinal comparisons. Rule receives those observations and prior actions, with no metric or cost argument.",
+      "hypotheses": "Each round sees one longer prefix of the same full rankings. Boolean comparisons with an unseen alternative are uniformly false and reveal no hidden ranks.",
+      "nonvacuity": "Every permutation supplies an ordered observation sequence and the identity permutation, used upstream, is one of the admitted orders.",
+      "quantifiers": "The universal Election binder includes every permutation, and each observation provides all labeled voters’ comparisons at the current prefix.",
+      "scope_and_credit": "This interface expresses the authors’ online information model in §3, p. 4, and their worst case over orders on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permutation visits each alternative once. This prevents the transition from bringing back a previously rejected alternative.",
+      "clause": "irreversible-decisions",
+      "conclusion": "True elects the new arrival and false keeps the incumbent. The final winner is the first component of the state after m minus one transitions.",
+      "definitions": "The recursive state stores the incumbent and prior switches. The next rule call sees the observation history through the newcomer and that action history.",
+      "dependencies": "Nat.rec implements the state transitions locally. At four alternatives the three rule calls match the fixed upstream run after mapping observations.",
+      "hypotheses": "The induction index i represents i processed later arrivals. The successor uses zero-based arrival i plus one and only chronological observations.",
+      "nonvacuity": "Constant Boolean rules give legal deterministic policies, and the positive size guards ensure the first arrival and final state exist.",
+      "quantifiers": "The initial arrival is selected unconditionally. At each of the remaining m minus one arrivals exactly one deterministic Boolean action is evaluated.",
+      "scope_and_credit": "The authors specify incumbent initialization, keep-or-replace and irrevocability in §3, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident voter and alternative locations contribute zero, so the definition includes zero social cost without any extra premise.",
+      "clause": "social-cost",
+      "conclusion": "The target uses total social cost for both its online winner and its comparator, matching the source’s SC on p. 5.",
+      "definitions": "The summand is the distance between the alternative location and a voter location, and the sum is real-valued.",
+      "dependencies": "The formula uses a Mathlib finite sum and the metric carried by the local Election, so the adapter preserves it field for field.",
+      "hypotheses": "The tagged disjoint sum gives each voter and alternative its own label and draws all distances from the same metric space.",
+      "nonvacuity": "Admissible examples include discrete cross distances of one, giving social cost n for each alternative and a positive denominator.",
+      "quantifiers": "For each alternative, the sum is over every member of Fin n, including voters with identical ballots or locations.",
+      "scope_and_credit": "The social cost formula is the metric objective defined by the three paper authors in §3, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With optimum zero, the inequality forces winner cost zero. The source assigns distortion one in that case and infinity for positive winner cost with zero optimum.",
+      "clause": "distortion-inequality",
+      "conclusion": "The inequality bounds the winner from above by Real.sqrt 13 times the comparator. Instantiating the comparator at a minimizer recovers the stated distortion bound.",
+      "definitions": "The full alternative set is finite and nonempty, so a cost minimizer exists. Since the factor is positive, a bound against the minimizer implies each comparator inequality.",
+      "dependencies": "The frozen target compares real costs via Mathlib. The future proof PR cites the pinned result after converting observations and elections at the special size.",
+      "hypotheses": "For positive optimal cost, multiplying the source’s cost ratio bound by the optimum gives exactly the inequality written in the frozen README.",
+      "nonvacuity": "The pinned theorem exhibits a positive minimum and a strict violation for every four-alternative rule on twelve voters. Its strict inequality contradicts this weak upper bound.",
+      "quantifiers": "The inequality holds universally over compatible elections and each comparator a in the full Fin m, including discarded alternatives.",
+      "scope_and_credit": "The threshold comes from the source’s Lemmas 9 and 11. The four-alternative, twelve-voter refutation is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7af4fc438ad440ef6d206158c08b760dfc027deed1c7ab8c7223cdc91c7f42d9",
+  "repository": "lean4human/L4H-20261209-133648-0BD4-GhasemiSeddighinDeterministicMetricExtension",
+  "reviewer_operation": "site-review-WeBG8t9hoOJHdRaVNlKRXmzWRuumAqvIP6gA_dSYW7I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the entire positive uniform-extension question on printed p. 24. Section 3, pp. 4–6 supplies the fixed voters, strict ballots, metric compatibility, observations, admissible actions, costs, and ratio convention. Lemmas 9 and 11 identify the threshold and its scope over electorate sizes. The first and third conclusion questions and the stable-lottery selection question have distinct objectives or rule classes.",
+  "source_digest": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09",
+  "target_id": "proposition"
+}

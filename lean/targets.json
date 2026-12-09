@@ -24,6 +24,30 @@
           "value": "本题检验在始终只能保留一个胜出者的在线模型中，三个候选项时的最优统一保证能否在更多候选项到来后继续成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The first arrival initializes the winner, discarded alternatives stay unavailable, equal distances are ordered once in the full ranking, and zero optimum is handled by the cost inequality.",
+        "correspondence": {
+          "conclusion": "The positive target asserts that the final winner’s social cost is at most square root of thirteen times the lowest cost among all alternatives.",
+          "correspondence": "An injective finite rank encodes a strict ballot, and prefix comparisons determine its restriction. The bound against every alternative is equivalent to the bound against a finite minimizer.",
+          "definitions": "Sections 3 and 5 use a common metric, strict ballots, ordinal prefix observations, an incumbent and total metric social cost, all represented in the frozen target.",
+          "hypotheses": "The rule may depend on the two sizes and must work for all compatible metric embeddings, strict ballots and adversarial permutations at those sizes.",
+          "reviewer": "site-review-WeBG8t9hoOJHdRaVNlKRXmzWRuumAqvIP6gA_dSYW7I",
+          "scope": "The existence assertion is uniform over m greater than three and positive n. Its negation can be witnessed at one size pair. Further pointwise distortion questions require their own statements.",
+          "source_statement": "Section 6, second question, asks if the tight uniform deterministic metric guarantee for three alternatives can be extended to elections with more than three alternatives."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses local definitions. The separate Solution cites OnlineVotingFourAlternatives.result at the full pinned TrureTuring revision.",
+        "domains": "All natural sizes with m greater than three and n positive, all permutation arrivals, and all compatible common-metric realizations of the finite voter and alternative sets.",
+        "evidence": {
+          "audit_sha256": "e83f07deeb3350d3864666f75f0d7879f833651827ae3fa73ebcf57ce931866e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7af4fc438ad440ef6d206158c08b760dfc027deed1c7ab8c7223cdc91c7f42d9"
+        },
+        "nonvacuity": "For any admitted size pair, the discrete metric on the distinct voter and alternative labels admits every strict ballot. The fixed upstream example also gives a positive optimum.",
+        "preparer": "site-publication-3ea9ce98552031a24174c80f5e565e7537d70a7e",
+        "reviewer": "site-review-WeBG8t9hoOJHdRaVNlKRXmzWRuumAqvIP6gA_dSYW7I",
+        "source_sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09",
+        "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
+      },
       "source": {
         "authors": [
           "MohammadHossein Ghasemi",
@@ -36,7 +60,7 @@
         "revision": "3ea9ce98552031a24174c80f5e565e7537d70a7e",
         "sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
     }
   }
