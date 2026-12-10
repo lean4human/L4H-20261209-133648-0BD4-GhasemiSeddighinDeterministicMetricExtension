@@ -25,7 +25,7 @@ abbrev OnlineMetricExtension.Rule (n m : ℕ) :=
 /-- After the first arrival, process the indicated number of further arrivals. -/
 def OnlineMetricExtension.run {n m : ℕ} (rule : OnlineMetricExtension.Rule n m)
     (arrival : OnlineMetricExtension.Arrival m)
-    (observation : ℕ → OnlineMetricExtension.Observation n m) :
+    (observation : ℕ → OnlineMetricExtension.Observation n m)
     (later : ℕ) (inRange : later < m) : Fin m × List Bool :=
   Nat.rec (motive := fun i => i < m → Fin m × List Bool)
     (fun h => (arrival ⟨0, h⟩, []))
