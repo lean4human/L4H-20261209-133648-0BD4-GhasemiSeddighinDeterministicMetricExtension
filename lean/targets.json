@@ -33,11 +33,11 @@
         "locator": "arXiv:2611.25709v1, §6, second question, printed p. 24, “whether this guarantee can be extended to elections with more than three alternatives”.",
         "path": "README.md",
         "prior_credit": "Ghasemi, Seddighin and Seddighin establish the sharp uniform guarantee for three alternatives in Lemmas 9 and 11, and pose its extension in §6. The TrureTuring contributors refute the uniform extension in OnlineVotingFourAlternatives.result by ruling out the same guarantee with four alternatives and twelve voters.",
-        "revision": "3ea9ce98552031a24174c80f5e565e7537d70a7e",
-        "sha256": "cda5281f9f9e20dc8d99fafa70933f09deb38a24ca328eea0dc1022dd7b34f09"
+        "revision": "c880469eb49fb7c7ff43b583ccf4f830fa4f7468",
+        "sha256": "95cd221fbb630d2eacb15291241c41af56f4df46e8a62b8bb1dbebd9ca209627"
       },
       "state": "preparing",
-      "target_digest": "ea749789fef267af5bc418ba1e6975a6a777fbf4d00b307abcf4d4044550988b"
+      "target_digest": "dac7c93f40c552db37e68d262ab2dc5f9d67c9ae9576d87257364c73dd719b85"
     }
   }
 }
