@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is the first allowed alternative count, and one voter is permitted. The original three-alternative case supplies the benchmark for the question.",
+      "clause": "uniform-threshold",
+      "conclusion": "The selected rule must work throughout the fixed size class. The proposition puts the rule before the universal election and comparison alternative.",
+      "definitions": "The three-alternative benchmark is the sharp uniform deterministic metric guarantee established by Lemmas 9 and 11. The frozen statement uses its positive square root threshold.",
+      "dependencies": "The paper takes the worst case over all elections and orders for each size pair. Mathlib provides the natural number and real number types used by the target.",
+      "hypotheses": "The alternatives arrive online in the metric setting. The positive electorate and the larger alternative count are the only numerical hypotheses of the claim.",
+      "nonvacuity": "Both size parameters have admissible values. For any admissible size pair, rankings and arrivals can be realized by placing the labels in a common metric space.",
+      "quantifiers": "For every natural alternative count above three and every positive natural electorate size, the proposition first chooses a deterministic rule for that pair of sizes.",
+      "scope_and_credit": "Section 6 asks whether the sharp guarantee extends beyond three alternatives. The three external authors ask the question and TrureTuring later supplies a refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied distances and coincident label locations are allowed. Distances separate ambient points, while several labels may be assigned to the same point.",
+      "clause": "compatible-metric-election",
+      "conclusion": "The election structure defines the compatible instances over which the social cost guarantee must hold. The rule receives ordinal comparisons extracted from each ranking.",
+      "definitions": "The domain is the disjoint union of voter and alternative labels mapped into a single metric space. An injective rank map between finite sets of the same size gives a strict linear order.",
+      "dependencies": "The compatibility implication uses exactly the comparison stated in Section 3. Mathlib MetricSpace supplies the metric laws and Fin indexes the labeled finite sets.",
+      "hypotheses": "Strictly smaller distance implies strictly smaller rank. Equal distances leave rank order free, and the chosen full order is used consistently for every prefix.",
+      "nonvacuity": "Assign each label to a point of a singleton metric space and choose any strict full rankings. Compatibility holds because every pair of relevant distances is equal.",
+      "quantifiers": "For every compatible election the target stores one ambient metric and one full ranking per voter. Compatibility checks every ordered pair of alternatives for each voter.",
+      "scope_and_credit": "The metric and ranking rules come from the original authors’ Section 3. The formal refutation uses a compatible metric of that same kind.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first prefix has one alternative and the last contains all alternatives. A comparison of a label with itself is false, as required by strict rankings.",
+      "clause": "online-observations",
+      "conclusion": "The rule can receive all observed rankings through each round, including comparisons involving previously discarded alternatives and its earlier choices.",
+      "definitions": "Arrival is a permutation of all labels. Each observation records the ordered prefix and the pairwise comparisons of each fixed ballot restricted to that prefix.",
+      "dependencies": "The definitions use finite equivalences, list prefixes and decidable comparisons from Mathlib. The arrival field may vary across compatible elections.",
+      "hypotheses": "All voters are present throughout. Both alternatives must lie inside the prefix for a comparison to return true. Its value then follows the voter’s fixed ordinal ranking.",
+      "nonvacuity": "Each permutation produces legal prefixes and each full profile determines the Boolean comparisons on them. Finite nonempty arrival sequences exist at every permitted size.",
+      "quantifiers": "For every voter and every arrival prefix, an observation encodes comparisons on all options that have arrived by the current round.",
+      "scope_and_credit": "The external authors give the ordinal information model in Section 3. Numbering alternatives by arrival order is a relabeling of any of the orders covered by the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial step has an empty decision history. The recursion stops after the last arrival and its bound supplies a valid alternative index at every step.",
+      "clause": "online-decisions",
+      "conclusion": "After processing the remaining arrivals, finalWinner returns the single incumbent. An alternative that has left the incumbent position cannot be selected again.",
+      "definitions": "The first arrival initializes the incumbent. Each Boolean decision specifies either keeping the incumbent or replacing it with the newly arrived alternative.",
+      "dependencies": "Nat.rec models processing each later round, and the list of earlier decisions records the chronological keep or switch choices.",
+      "hypotheses": "The rule observes the ordinal history and its earlier decisions. These inputs are determined by the available prefixes and the choices the rule already made.",
+      "nonvacuity": "A constant rule that always keeps the incumbent illustrates that the rule type is inhabited. The universal cost inequality imposes a separate condition on the selected rule.",
+      "quantifiers": "A single deterministic rule is selected for the size pair and invoked at every later arrival with the observations through that round and its preceding decisions.",
+      "scope_and_credit": "The keep or switch action and irrevocability are the original authors’ model in Sections 1 and 3. The fixed refutation preserves the same action space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each term is nonnegative, so zero cost is possible when all voters share the candidate’s location. Different alternatives may have the same cost.",
+      "clause": "social-cost",
+      "conclusion": "The real-valued finite sum agrees with the metric social cost in Section 3. The winner’s cost uses this same function at the final incumbent.",
+      "definitions": "The candidate and voter labels enter opposite sides of the sum type. Their images under the location map are arguments of the election’s common distance.",
+      "dependencies": "Mathlib supplies finite sums and metric distances. The metric part of Section 3 defines the same objective with one term per voter.",
+      "hypotheses": "The cost is evaluated from the ambient metric of the same election that determines the compatible ordinal profile. It includes the full voter set.",
+      "nonvacuity": "With one or more voters, at least one distance contributes to the sum. Legitimate elections can have positive costs or zero costs.",
+      "quantifiers": "Social cost is defined for every labeled candidate in every compatible election and sums one distance term for each voter in the full electorate.",
+      "scope_and_credit": "The sum is the original authors’ metric objective. The fixed refutation evaluates the same social cost on its four alternatives and twelve voters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties for the minimum cause no ambiguity because all minimizers have the same value. Equality at the threshold satisfies the requested upper guarantee.",
+      "clause": "compare-with-optimum",
+      "conclusion": "Comparing to an alternative of minimum cost gives the displayed bound. Conversely that bound implies the inequality for every alternative because the factor is positive.",
+      "definitions": "The winner is the last incumbent. The comparator ranges over all alternatives in the complete election, including any candidates discarded during the online process.",
+      "dependencies": "The real square root and the finite nonempty candidate set justify the minimum comparison. The target uses a single winner and the original metric objective.",
+      "hypotheses": "The alternative set is finite and nonempty, and the positive real square root of thirteen preserves inequalities between nonnegative costs.",
+      "nonvacuity": "A cost minimizer exists at every permitted alternative count. The conclusion compares actual costs and applies when the minimum is positive or zero.",
+      "quantifiers": "After the rule is fixed for the given sizes, every compatible election and every comparison alternative must satisfy the same non-strict inequality.",
+      "scope_and_credit": "The positive inequality expresses the extension the external authors ask about. The later four-alternative refutation supplies a strict violation of that inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the optimum and winner both have zero cost the bound holds with equality. If only the optimum has zero cost the bound fails.",
+      "clause": "zero-optimal-cost",
+      "conclusion": "When the optimum cost is zero, the Lean inequality holds precisely when the winner’s cost is also zero. This agrees with the paper’s ratio convention.",
+      "definitions": "The paper assigns distortion one when both costs vanish and infinite distortion when the winner has positive cost and the optimum has zero cost.",
+      "dependencies": "The argument uses nonnegative metric costs and a real threshold greater than one. The formulation uses multiplication, so division by zero is unnecessary.",
+      "hypotheses": "All costs are nonnegative. The positive threshold is greater than one, so distortion one is inside the requested guarantee.",
+      "nonvacuity": "Co-locating all voter and alternative labels gives a compatible zero-cost case for any size pair. The finite electorate assumption allows such locations.",
+      "quantifiers": "The universal election quantifier includes compatible elections with a zero-cost optimum. The inequality against such an optimum directly determines admissibility.",
+      "scope_and_credit": "The zero-cost interpretation follows Section 3 of the source. The recorded TrureTuring violation uses a compatible instance with positive optimal cost.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50f9ae9620f577b050f2d10233b6c2e4c8317714323ee74d656d96af7de8aa71",
+  "repository": "lean4human/L4H-20261209-133648-0BD4-GhasemiSeddighinDeterministicMetricExtension",
+  "reviewer_operation": "site-review-Nfs8tmhq31B3H1X6V0zx6fFR076hp7tyu3PAYGlXHio",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second question in Section Six asks for the uniform deterministic metric guarantee beyond three alternatives. Section Three fixes the electorate, the prefix rankings, the metric compatibility condition, irrevocable incumbent decisions, the social cost and the worst case over orders. The clauses cover all these ingredients, both size quantifiers, the comparison with an attained optimum and the convention for zero optimum. Lemmas Nine and Eleven establish the threshold for three alternatives, and the pinned later refutation specializes the extension to four alternatives and twelve voters.",
+  "source_digest": "bf644dcbf2a6efa077bb27eb06c37dde988b7c4b247e1b694cc63e1806a53640",
+  "target_id": "proposition"
+}
