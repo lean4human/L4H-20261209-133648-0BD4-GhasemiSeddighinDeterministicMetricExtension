@@ -14,11 +14,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \[
     \mathrm{SC}(w)\le \sqrt{13}\min_{a\in A}\mathrm{SC}(a),
     \]
-    where \(A\) is the full set of alternatives, \(w\) is the final winner and \(\mathrm{SC}(a)=\sum_{v\in V}d(a,v)\) is the social cost of \(a\).
+    where \(A\) is the full set of alternatives, \(V\) is the full set of voters, \(w\) is the final winner and \(\mathrm{SC}(a)=\sum_{v\in V}d(a,v)\) is the social cost of \(a\).
 
 ## Source or original work
 
-    MohammadHossein Ghasemi, Masoud Seddighin and Saeed Seddighin, Distortion in Online Voting, arXiv:2611.25709v1 (19 November 2026). §6, second question, printed p. 24, “whether this guarantee can be extended to elections with more than three alternatives”. See §3 (pp. 4–6) for the model, Lemma 7 (p. 16) for the general upper bound, and Lemmas 9 and 11 (pp. 18 and 21) for the optimal uniform three-alternative guarantee.
+    MohammadHossein Ghasemi, Masoud Seddighin and Saeed Seddighin, Distortion in Online Voting, arXiv:2611.25709v1 (19 November 2026). Section 6, second question, printed page 24, “whether this guarantee can be extended to elections with more than three alternatives”. The model is described in Section 3, pages 4 to 6. Lemma 7 on page 16 gives the general upper bound. Lemmas 9 and 11 on pages 18 and 21 give the optimal uniform guarantee for three alternatives.
 
 ## Definitions and assumptions
 
@@ -28,11 +28,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: MohammadHossein Ghasemi, Masoud Seddighin, Saeed Seddighin
 
-Location: arXiv:2611.25709v1, §6, second question, printed p. 24, “whether this guarantee can be extended to elections with more than three alternatives”.
+Location: arXiv:2611.25709v1, Section 6, second question, printed page 24, “whether this guarantee can be extended to elections with more than three alternatives”.
 
-Ghasemi, Seddighin and Seddighin establish the sharp uniform guarantee for three alternatives in Lemmas 9 and 11, and pose its extension in §6. The TrureTuring contributors refute the uniform extension in OnlineVotingFourAlternatives.result by ruling out the same guarantee with four alternatives and twelve voters.
+Ghasemi, Seddighin and Seddighin establish the sharp uniform guarantee for three alternatives in Lemmas 9 and 11 and pose its extension in Section 6. The TrureTuring contributors refute the uniform extension by showing that with four alternatives and twelve voters, every deterministic rule fails on some compatible election even with a fixed arrival order.
 
-Previous manuscript commit: `3ea9ce98552031a24174c80f5e565e7537d70a7e`
+Previous manuscript commit: `c880469eb49fb7c7ff43b583ccf4f830fa4f7468`
 
 ## 中文题面
 
@@ -40,4 +40,4 @@ Previous manuscript commit: `3ea9ce98552031a24174c80f5e565e7537d70a7e`
 \[
 \mathrm{SC}(w)\le \sqrt{13}\min_{a\in A}\mathrm{SC}(a).
 \]
-其中 \(A\) 是全体候选项的集合，\(w\) 是最终胜出者，\(\mathrm{SC}(a)=\sum_{v\in V}d(a,v)\) 是候选项 \(a\) 的社会成本。
+其中 \(A\) 是全体候选项的集合，\(V\) 是全体选民的集合，\(w\) 是最终胜出者，\(\mathrm{SC}(a)=\sum_{v\in V}d(a,v)\) 是候选项 \(a\) 的社会成本。
