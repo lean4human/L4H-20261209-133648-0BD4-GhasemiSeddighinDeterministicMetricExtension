@@ -24,6 +24,30 @@
           "value": "本题检验在始终只能保留一个胜出者的在线模型中，三个候选项时的最优统一保证能否在更多候选项到来后继续成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Four alternatives and a single voter are allowed. Tied distances admit a fixed strict ballot, and a zero minimum cost requires zero winner cost in accordance with the paper.",
+        "correspondence": {
+          "conclusion": "The final winner has social cost at most the square root of thirteen times the minimum social cost over the entire alternative set in every compatible election.",
+          "correspondence": "The minimum exists because the complete alternative set is finite and nonempty. At the positive threshold, the bound against the minimum is equivalent to the Lean inequalities against each alternative.",
+          "definitions": "Finite labeled voters have strict full rankings compatible with one common metric. Arrival permutations determine observed prefixes and a deterministic rule keeps or replaces the sole incumbent.",
+          "hypotheses": "There are more than three alternatives and at least one voter. The rule can depend on the two sizes. Rankings refine distances with tie orders fixed across prefixes, and all arrival orders are covered.",
+          "reviewer": "site-review-Nfs8tmhq31B3H1X6V0zx6fFR076hp7tyu3PAYGlXHio",
+          "scope": "The question concerns the existence of a uniform guarantee over sizes. The TrureTuring declaration answers it by refuting the guarantee at four alternatives and twelve voters.",
+          "source_statement": "The external original is the second question in Section Six, on printed page twenty-four of the fixed first arXiv version. It asks whether the sharp deterministic metric guarantee for three alternatives extends beyond three alternatives."
+        },
+        "dependencies": "The definitions rely on Mathlib metric spaces, finite types, lists and real square roots. The external question is posed in the paper and the separate proof candidate uses the pinned TrureTuring refutation.",
+        "domains": "The two counts range over natural numbers. Voters and alternatives are indexed by their respective finite sets, locations lie in a common metric space and social costs are real.",
+        "evidence": {
+          "audit_sha256": "935aea9f2e9ec6c037f6f3f8e0f8192af573d9b6c659f8166f80105e6bbb668f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "50f9ae9620f577b050f2d10233b6c2e4c8317714323ee74d656d96af7de8aa71"
+        },
+        "nonvacuity": "For every admissible size pair there are arrival permutations, strict profiles and compatible metric elections. The keep rule inhabits the strategy type, and the fixed refutation works on elections with positive optimal cost.",
+        "preparer": "site-publication-bb114f3642f69ed5972506c60510483ecf8550d0",
+        "reviewer": "site-review-Nfs8tmhq31B3H1X6V0zx6fFR076hp7tyu3PAYGlXHio",
+        "source_sha256": "bf644dcbf2a6efa077bb27eb06c37dde988b7c4b247e1b694cc63e1806a53640",
+        "target_digest": "dac7c93f40c552db37e68d262ab2dc5f9d67c9ae9576d87257364c73dd719b85"
+      },
       "source": {
         "authors": [
           "MohammadHossein Ghasemi",
@@ -36,7 +60,7 @@
         "revision": "bb114f3642f69ed5972506c60510483ecf8550d0",
         "sha256": "bf644dcbf2a6efa077bb27eb06c37dde988b7c4b247e1b694cc63e1806a53640"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dac7c93f40c552db37e68d262ab2dc5f9d67c9ae9576d87257364c73dd719b85"
     }
   }
